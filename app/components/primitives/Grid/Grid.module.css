@@ -1,0 +1,22 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.item {
+  grid-column: span var(--span-mobile, 12);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .item {
+    grid-column: span var(--span-tablet, 12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .item {
+    grid-column: span var(--span, 12);
+  }
+}

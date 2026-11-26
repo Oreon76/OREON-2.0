@@ -1,0 +1,94 @@
+/* Default tone: Stage. Archive is the deliberate light counter-state. */
+:root,
+[data-tone="stage"] {
+  color-scheme: dark;
+
+  --surface: var(--obsidian-950);
+  --surface-raised: var(--graphite-900);
+  --surface-elevated: var(--graphite-800);
+  --surface-sunken: var(--black-1000);
+
+  --text: var(--silver-200);
+  --text-muted: var(--silver-400);
+  --text-faint: var(--silver-500);
+  --text-inverse: var(--obsidian-950);
+
+  --border: rgb(230 232 234 / 16%);
+  --border-strong: rgb(230 232 234 / 34%);
+  --focus: var(--silver-200);
+  --danger: #ff7a70;
+  --danger-text: #ff9a91;
+
+  --accent: var(--silver-200);
+  --accent-text: var(--silver-200);
+  --accent-deep: var(--silver-200);
+  --accent-ink: var(--obsidian-950);
+}
+
+[data-tone="archive"] {
+  color-scheme: light;
+
+  --surface: var(--bone-50);
+  --surface-raised: var(--bone-100);
+  --surface-elevated: var(--bone-200);
+  --surface-sunken: #e7e0d2;
+
+  --text: var(--ink-900);
+  --text-muted: var(--ink-600);
+  --text-faint: #5f656c;
+  --text-inverse: var(--bone-50);
+
+  --border: rgb(23 24 26 / 16%);
+  --border-strong: rgb(23 24 26 / 34%);
+  --focus: var(--ink-900);
+  --danger: #b42318;
+  --danger-text: #912018;
+
+  --accent: var(--ink-900);
+  --accent-text: var(--ink-900);
+  --accent-deep: var(--ink-900);
+  --accent-ink: var(--bone-50);
+}
+
+/* =========================================================
+   FLAVOUR SIGNATURES
+   `accent`      — fill, line, large number
+   `accent-text` — small text on dark; contrast-safe
+   `accent-deep` — text on light Archive
+   `accent-ink`  — text on accent fill
+   Data references the id; colour lives only here.
+   ========================================================= */
+[data-flavor="citrus"] {
+  --accent: #c9ff3d;
+  --accent-text: #c9ff3d;
+  --accent-deep: #5a7300;
+  --accent-ink: #08090a;
+}
+
+[data-flavor="berry"] {
+  --accent: #8b5cf6;
+  --accent-text: #b69cff;
+  --accent-deep: #4c1d95;
+  --accent-ink: #08090a;
+}
+
+[data-flavor="tropic"] {
+  --accent: #ffa51f;
+  --accent-text: #ffa51f;
+  --accent-deep: #8a4b00;
+  --accent-ink: #08090a;
+}
+
+[data-flavor="original"] {
+  --accent: #c9cdd1;
+  --accent-text: #d6d9dc;
+  --accent-deep: #3a3f44;
+  --accent-ink: #08090a;
+}
+
+[data-flavor="bubble"] {
+  --accent: #ff8fa8;
+  --accent-text: #ff8fa8;
+  --accent-deep: #8a2f45;
+  --accent-ink: #08090a;
+}

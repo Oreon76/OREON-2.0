@@ -1,0 +1,176 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: var(--border-width) solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-instant) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.label {
+  display: inline-block;
+}
+
+/* =========================================================
+   SIZES
+   ========================================================= */
+.sm {
+  min-height: 2.5rem;
+  padding: 0.625rem 0.875rem;
+  font-size: var(--text-eyebrow);
+}
+
+.md {
+  min-height: 3rem;
+  padding: 0.875rem 1.25rem;
+  font-size: var(--text-button);
+}
+
+.lg {
+  min-height: 3.5rem;
+  padding: 1rem 1.5rem;
+  font-size: var(--text-meta);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* =========================================================
+   VARIANTS
+   ========================================================= */
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--bone-50));
+  border-color: color-mix(in srgb, var(--accent) 86%, var(--bone-50));
+  color: var(--accent-ink);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--surface-raised);
+}
+
+.accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.accent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--bone-50));
+  border-color: color-mix(in srgb, var(--accent) 86%, var(--bone-50));
+  color: var(--accent-ink);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.link {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.link:hover:not(:disabled) {
+  color: var(--accent-text);
+}
+
+.sm.link,
+.md.link,
+.lg.link {
+  min-height: auto;
+  padding: 0;
+  font-size: var(--text-button);
+}
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+.loading {
+  cursor: progress;
+}
+
+.loading .label {
+  opacity: 0.65;
+}
+
+.spinner {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 1px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.6;
+  }
+}

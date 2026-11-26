@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#08090a" />
+    <title>OREON — страница не найдена</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --stage: #08090a;
+        --silver: #e6e8ea;
+        --muted: #858c93;
+        --lime: #c9ff3d;
+        --line: rgb(230 232 234 / 18%);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--stage);
+        color: var(--silver);
+        font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      }
+      main { width: min(880px, 100%); }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font: 700 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .code {
+        margin: 48px 0 0;
+        color: var(--lime);
+        font: 900 italic clamp(5rem, 22vw, 13rem)/0.78 Inter, "Segoe UI", sans-serif;
+        letter-spacing: -0.06em;
+      }
+      h1 {
+        max-width: 12ch;
+        margin: 28px 0 0;
+        font: 900 italic clamp(2.2rem, 7vw, 4.6rem)/0.9 Inter, "Segoe UI", sans-serif;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+      p {
+        max-width: 46ch;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 36px;
+        padding: 14px 22px;
+        border: 1px solid var(--lime);
+        border-radius: 999px;
+        color: var(--lime);
+        font: 700 11px/1 Inter, "Segoe UI", sans-serif;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      a:hover, a:focus-visible { background: var(--lime); color: var(--stage); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="meta"><span>OREON / THE ORE INDEX</span><span>404</span></div>
+      <div class="code">404</div>
+      <h1>Этой страницы нет в индексе.</h1>
+      <p>
+        Адрес может быть неверным, или образец уже отправлен в архив.
+        <br />
+        This page is not in the OREON index. Return home and start again.
+      </p>
+      <a id="home" href="./">Вернуться на главную →</a>
+    </main>
+    <script>
+      // `/OREON-2.0/...` on GitHub Pages, `/...` on a custom domain.
+      const segments = location.pathname.split('/').filter(Boolean)
+      const isProjectPage =
+        location.hostname.endsWith('.github.io') && segments.length > 0
+      document.getElementById('home').href = isProjectPage
+        ? `/${segments[0]}/`
+        : '/'
+    </script>
+  </body>
+</html>

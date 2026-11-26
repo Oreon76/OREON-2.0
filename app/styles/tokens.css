@@ -1,0 +1,141 @@
+:root {
+  /* =========================================================
+     PRIMITIVES — COLOUR
+     Black, graphite, silver. Bone is the editorial light state.
+     ========================================================= */
+  --black-1000: #050607;
+  --obsidian-950: #08090a;
+  --graphite-900: #121417;
+  --graphite-800: #1a1d21;
+  --graphite-700: #24282d;
+  --graphite-600: #32373d;
+
+  --silver-200: #e6e8ea;
+  --silver-300: #d0d4d8;
+  --silver-400: #b7bcc1;
+  --silver-500: #858c93;
+  --silver-600: #646b72;
+
+  --bone-50: #f4efe5;
+  --bone-100: #ede6d8;
+  --bone-200: #ded4c2;
+
+  --ink-900: #17181a;
+  --ink-600: #5a5c60;
+
+  /* =========================================================
+     PRIMITIVES — TYPE
+     ========================================================= */
+  --font-display: "Instrument Serif", "PP Editorial New", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* =========================================================
+     TYPE SCALE
+     ========================================================= */
+  --text-display-0: clamp(5.5rem, 19vw, 19rem);
+  --text-display-1: clamp(4.5rem, 13vw, 13rem);
+  --text-display-2: clamp(3.5rem, 9vw, 8.5rem);
+  --text-display-3: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1: clamp(2.25rem, 4.5vw, 4rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-h4: 1.25rem;
+  --text-quote: clamp(1.75rem, 3.4vw, 3.25rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-legal: 0.75rem;
+  --text-meta: 0.6875rem;
+  --text-eyebrow: 0.625rem;
+  --text-button: 0.6875rem;
+  --text-price: 1.125rem;
+
+  --leading-none: 0.8;
+  --leading-display: 0.86;
+  --leading-heading: 0.98;
+  --leading-tight: 1.08;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --leading-relaxed: 1.7;
+
+  --tracking-tighter: -0.045em;
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-meta: 0.08em;
+  --tracking-eyebrow: 0.14em;
+  --weight-label: 700;
+
+  /* =========================================================
+     SPACING — 4 pt base
+     ========================================================= */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-50: 12.5rem;
+
+  /* Semantic spacing */
+  --space-section: clamp(4rem, 8vw, 7.5rem);
+  --space-block: clamp(2rem, 4vw, 3.5rem);
+  --space-inline: var(--space-4);
+
+  /* =========================================================
+     GRID & MEASURE
+     ========================================================= */
+  --content-max: 105rem;
+  --page-pad: clamp(1.25rem, 3.2vw, 4rem);
+  --grid-columns: 12;
+  --grid-gutter: clamp(0.75rem, 1.2vw, 1.25rem);
+  --measure: 64ch;
+  --measure-narrow: 44ch;
+
+  /* =========================================================
+     BORDERS, RADII, ELEVATION
+     ========================================================= */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --radius: 0;
+  --radius-sm: 2px;
+  --shadow-overlay: 0 24px 80px rgb(0 0 0 / 35%);
+
+  /* =========================================================
+     MOTION
+     ========================================================= */
+  --dur-instant: 80ms;
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-cinematic: 960ms;
+  --dur-hero: 1200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drag: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-linear: linear;
+
+  /* =========================================================
+     LAYERS
+     ========================================================= */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-nav: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-cursor: 500;
+  --z-toast: 600;
+}

@@ -1,0 +1,1 @@
+export { ScienceBehindSection } from './ScienceBehindSection'

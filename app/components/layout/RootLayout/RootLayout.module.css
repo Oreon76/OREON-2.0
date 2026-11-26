@@ -1,0 +1,31 @@
+.root {
+  min-height: 100svh;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.main {
+  min-height: 100svh;
+  outline: none;
+}
+
+.skip {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-toast);
+  padding: 0.75rem 1rem;
+  background: var(--bone-50);
+  color: var(--obsidian-950);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip:focus-visible {
+  transform: translateY(0);
+}

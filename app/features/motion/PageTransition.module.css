@@ -1,0 +1,10 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  background: var(--surface);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+}

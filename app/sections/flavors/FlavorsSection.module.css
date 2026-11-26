@@ -1,0 +1,485 @@
+.section {
+  padding-block: var(--space-section);
+  background: var(--surface);
+  color: var(--text);
+  overflow: clip;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, 0.65fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.title {
+  margin: 0;
+  color: var(--silver-200);
+  font-family: var(--font-ui);
+  font-size: clamp(3.25rem, 11vw, 11rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.aside {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-bottom: var(--space-1);
+}
+
+.description {
+  max-width: 25rem;
+}
+
+.cta {
+  margin-top: var(--space-1);
+}
+
+.ctaLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ctaLabel svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* =========================================================
+   FLAVOR STAGE
+   ========================================================= */
+.mobileHero {
+  display: none;
+}
+
+.gallery {
+  display: flex;
+  align-items: stretch;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.flavor {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: flex-grow var(--dur-slow) var(--ease-out);
+}
+
+.flavor + .flavor {
+  border-left: var(--border-width) solid var(--border);
+}
+
+.flavorActive {
+  flex-grow: 1.35;
+}
+
+.plate {
+  position: relative;
+  display: block;
+  height: clamp(20rem, 34vw, 31rem);
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: brightness(0.66) saturate(0.82);
+  transform: scale(1.02);
+  transition:
+    filter var(--dur-slow) var(--ease-out),
+    transform var(--dur-cinematic) var(--ease-out);
+}
+
+.flavor:hover .plate img {
+  filter: brightness(0.86) saturate(0.96);
+}
+
+.flavorActive .plate img {
+  filter: brightness(1) saturate(1.06);
+  transform: scale(1.08);
+}
+
+.glow {
+  position: absolute;
+  inset: auto 0 -15% 0;
+  height: 75%;
+  pointer-events: none;
+  background: radial-gradient(
+    50% 62% at 50% 50%,
+    color-mix(in srgb, var(--accent) 32%, transparent),
+    transparent 72%
+  );
+  opacity: 0.35;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.flavorActive .glow {
+  opacity: 0.9;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: var(--border-width) solid transparent;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.flavorActive .caption {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.captionIndex {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--weight-label);
+  line-height: 1;
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.flavorActive .captionIndex {
+  color: var(--accent-text);
+}
+
+.captionName {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-label);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.flavorActive .captionName {
+  color: var(--text);
+}
+
+/* =========================================================
+   SELECTED FLAVOR DETAIL
+   ========================================================= */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.6fr);
+  align-items: end;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.detailMain {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-right: clamp(5rem, 10vw, 12rem);
+}
+
+.detailGhost {
+  position: absolute;
+  right: 0;
+  bottom: -0.12em;
+  z-index: 0;
+  color: var(--accent-text);
+  font-family: var(--font-ui);
+  font-size: clamp(5rem, 8vw, 9rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.detailMain > :not(.detailGhost) {
+  position: relative;
+  z-index: 1;
+}
+
+.detailName {
+  margin: 0;
+  color: var(--accent-text);
+  font-family: var(--font-ui);
+  font-size: clamp(2.5rem, 4.8vw, 5rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.detailNotes {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-label);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detailSide {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-3);
+}
+
+.character {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-label);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  line-height: 1;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.arrow svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.arrowLeft {
+  transform: rotate(180deg);
+}
+
+.arrow:hover {
+  border-color: var(--accent);
+  background: rgb(5 6 7 / 35%);
+  color: var(--accent-text);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.indicator {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.indicatorLine {
+  width: 1.5rem;
+  height: 2px;
+  background: var(--border-strong);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.indicatorLineActive {
+  width: 2.5rem;
+  background: var(--accent);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.6fr);
+  }
+
+  .title {
+    font-size: clamp(3.25rem, 10.5vw, 8rem);
+  }
+
+  .plate {
+    height: clamp(18rem, 37vw, 26rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .title {
+    font-size: clamp(3.25rem, 14vw, 7rem);
+  }
+
+  .aside {
+    padding-bottom: 0;
+  }
+
+  .mobileHero {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    margin-top: var(--space-6);
+    overflow: hidden;
+    background: var(--surface-sunken);
+  }
+
+  .mobilePlate {
+    height: 100%;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .flavor {
+    flex: none;
+  }
+
+  .flavorActive {
+    flex-grow: 0;
+  }
+
+  .plate {
+    height: 5.75rem;
+  }
+
+  .flavorActive .plate img {
+    transform: scale(1.04);
+  }
+
+  .caption {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.55rem 0.4rem 0.65rem;
+  }
+
+  .captionIndex {
+    font-size: 0.5rem;
+  }
+
+  .captionName {
+    font-size: 0.5rem;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .detailMain {
+    padding-right: 0;
+  }
+
+  .detailGhost {
+    display: none;
+  }
+
+  .detailSide {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: start;
+    width: 100%;
+  }
+
+  .arrows {
+    justify-self: end;
+  }
+
+  .indicator {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .caption {
+    padding: 0.5rem 0.2rem 0.6rem;
+  }
+
+  .captionName {
+    font-size: 0.45rem;
+    letter-spacing: 0.02em;
+  }
+
+  .detailName {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+  }
+
+  .detailNotes {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 520px) {
+  .mobileHero {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flavor,
+  .plate img,
+  .glow,
+  .caption,
+  .captionName,
+  .detailName,
+  .detailGhost,
+  .indicatorLine {
+    transition: none;
+  }
+}

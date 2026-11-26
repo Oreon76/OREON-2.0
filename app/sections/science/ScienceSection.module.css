@@ -1,0 +1,481 @@
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(46rem, 52vw, 56rem);
+  background: #040506;
+  color: var(--text);
+  overflow: clip;
+  border-top: var(--border-width) solid var(--border);
+  isolation: isolate;
+}
+
+/* =========================================================
+   FULL-BLEED SCENE — ATMOSPHERE, BACKLIGHT, CAN
+   ========================================================= */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 26% 42% at 50% 52%,
+      color-mix(in srgb, var(--accent) 24%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 45% 55% at 18% 88%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 58% 70% at 82% 10%,
+      rgb(255 255 255 / 4%),
+      transparent 72%
+    );
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaInner img {
+  position: absolute;
+  left: 50%;
+  bottom: -7%;
+  width: auto;
+  height: 143%;
+  max-width: none;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.1) brightness(0.94);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+/* Lime wash that reads as a light source inside the can scene. */
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 24% 34% at 50% 46%,
+      color-mix(in srgb, var(--accent) 30%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 16% 22% at 60% 68%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 76%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.62;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(4 5 6 / 96%) 0%,
+      rgb(4 5 6 / 88%) 16%,
+      rgb(4 5 6 / 48%) 32%,
+      rgb(4 5 6 / 8%) 46%,
+      transparent 56%
+    ),
+    linear-gradient(
+      270deg,
+      rgb(4 5 6 / 96%) 0%,
+      rgb(4 5 6 / 84%) 14%,
+      rgb(4 5 6 / 40%) 28%,
+      transparent 40%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(4 5 6 / 52%) 0%,
+      transparent 16%,
+      transparent 76%,
+      rgb(4 5 6 / 82%) 92%,
+      #040506 100%
+    );
+}
+
+/* Hides the seam where the clipped scene meets the flat background. */
+.scrim::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 5px;
+  background: #040506;
+  pointer-events: none;
+}
+
+/* =========================================================
+   OVERLAY — STATEMENT + COMPOSITION
+   ========================================================= */
+.overlay {
+  position: relative;
+  z-index: 3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--grid-gutter);
+}
+
+.copy {
+  display: grid;
+  align-content: center;
+  grid-column: 1 / span 5;
+  gap: var(--space-4);
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding: 0.4rem 0.8rem;
+  border: var(--border-width) solid rgb(230 232 234 / 28%);
+  border-radius: 999px;
+  background: rgb(5 6 7 / 34%);
+  backdrop-filter: blur(8px);
+  color: var(--silver-300);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: var(--weight-label);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.eyebrowDot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.title {
+  margin: 0;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e3e6e8 55%,
+    #aeb5ba 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 34px rgb(0 0 0 / 62%));
+  font-family: var(--font-ui);
+  font-size: clamp(2.75rem, 4.7vw, 5.75rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+.description {
+  max-width: 25rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.cta {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
+.ctaLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ctaLabel svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* =========================================================
+   COMPOSITION PANELS
+   ========================================================= */
+.panels {
+  display: grid;
+  grid-column: 9 / span 3;
+  align-self: center;
+  gap: 0.75rem;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: var(--border-width) solid rgb(230 232 234 / 16%);
+  border-radius: 10px;
+  background: rgb(6 7 8 / 46%);
+  backdrop-filter: blur(14px);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.panel:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: rgb(6 7 8 / 62%);
+}
+
+.panelFeatured {
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  background: rgb(6 7 8 / 58%);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-muted);
+}
+
+.panelIcon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.panelFeatured .panelIcon {
+  color: var(--accent-text);
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, var(--accent) 32%, transparent)
+  );
+}
+
+.panelBody {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panelName {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panelAmount {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-label);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.panelFeatured .panelAmount {
+  color: var(--accent-text);
+}
+
+.panelNote {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: var(--weight-label);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   BELOW 1440 — SCENE LEADS, COPY AND PANELS FOLLOW
+   ========================================================= */
+@media (max-width: 1439px) {
+  .section {
+    display: block;
+    min-height: 0;
+  }
+
+  .media {
+    position: relative;
+    inset: auto;
+    height: clamp(26rem, 74svh, 42.5rem);
+    width: 100%;
+    overflow: clip;
+  }
+
+  .mediaInner img {
+    left: 50%;
+    bottom: -4%;
+    width: 75vw;
+    height: auto;
+    max-width: 58rem;
+  }
+
+  .atmosphere {
+    inset: 0 0 auto;
+    height: clamp(26rem, 74svh, 42.5rem);
+  }
+
+  .scrim {
+    inset: 0 0 auto;
+    height: clamp(26rem, 74svh, 42.5rem);
+    background:
+      linear-gradient(
+        180deg,
+        rgb(4 5 6 / 88%) 0%,
+        rgb(4 5 6 / 26%) 18%,
+        transparent 38%,
+        transparent 52%,
+        rgb(4 5 6 / 40%) 68%,
+        rgb(4 5 6 / 84%) 82%,
+        #040506 90%
+      ),
+      linear-gradient(90deg, rgb(4 5 6 / 58%) 0%, transparent 34%);
+  }
+
+  .tint {
+    background:
+      radial-gradient(
+        ellipse 42% 34% at 50% 52%,
+        color-mix(in srgb, var(--accent) 26%, transparent),
+        transparent 74%
+      );
+  }
+
+  .overlay {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-8);
+  }
+
+  .copy {
+    max-width: 42rem;
+  }
+
+  .title {
+    font-size: clamp(3rem, 8.6vw, 6rem);
+  }
+
+  .description {
+    max-width: 33rem;
+    font-size: 1.0625rem;
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+}
+
+/* =========================================================
+   PHONE — CAN STAYS LARGE, PANELS STACK
+   ========================================================= */
+@media (max-width: 600px) {
+  .media {
+    height: 62svh;
+    min-height: 24rem;
+  }
+
+  .mediaInner img {
+    width: 131vw;
+    max-width: none;
+    bottom: -6%;
+  }
+
+  .atmosphere,
+  .scrim {
+    height: 62svh;
+    min-height: 24rem;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 12vw, 4.25rem);
+  }
+
+  .description br {
+    display: none;
+  }
+
+  .panels {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .panel {
+    padding: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
