@@ -206,6 +206,8 @@ Current homepage sections: `hero`, `flavors`, `effect`, `science`, `science-behi
 
 Order: **Hero → Flavors → Oreon Effect → Science → Science Behind → Newsletter → Footer**.
 
+Deploy target: **GitHub Pages project page** — `https://Oreon76.github.io/OREON-2.0/`. Repo `Oreon76/OREON-2.0`; workflow deploys `build/client` on every push to `main`. Base path `/OREON-2.0/`; custom domain/user site supported by `actions/configure-pages` without code changes (set Pages source + optional CNAME).
+
 - Hero: reference refresh — badge, giant metallic OREON, lime slogan, description, `BUY NOW` / `WATCH THE FILM`, benefits, five-item nav, compact flavor panel.
 - Flavors: five-can stage with active-can expansion, selected detail bar, arrows, active indicator; mobile switches to a large active plate + five selectors.
 - Oreon Effect: full-bleed B&W athlete plate; `FUEL YOUR POTENTIAL` over the left scrim; four interactive benefit rows over the right; no image card/frame; mobile keeps the full-bleed image with copy on top and benefits at the bottom. The clean athlete plate is derived from `references/референсы/потенциал.jpg` with the baked typography removed; the live title is HTML. The live plate is the wide reframe: subject ≈21% smaller, side stage-black + edge dissolve, cleaned/sharpened, 1440/1920/2560 srcSet. The Russian headline uses a locale-specific scale (`5.8vw/5.8rem`, mobile `11vw/4.6rem`) so `ПОТЕНЦИАЛ` stays inside the copy column and clear of the athlete; the multi-line heading has a full `aria-label`.
@@ -250,12 +252,13 @@ Order: **Hero → Flavors → Oreon Effect → Science → Science Behind → Ne
 
 **Next**
 
-1. Deep flavor routes / chapters for the five signatures.
-2. Commerce and Shopify adapter; Connect the `BUY NOW` actions.
-3. Science, FAQ and About routes.
-4. Video asset for `WATCH THE FILM`; sound layer.
-5. Connect the newsletter adapter to a mailing provider (`VITE_NEWSLETTER_ENDPOINT`).
-6. CMS/content adapter and final licensed assets.
+1. Create the GitHub repo `Oreon76/OREON-2.0`, push `main`, set Pages source to GitHub Actions.
+2. Deep flavor routes / chapters for the five signatures.
+3. Commerce and Shopify adapter; Connect the `BUY NOW` actions.
+4. Science, FAQ and About routes.
+5. Video asset for `WATCH THE FILM`; sound layer.
+6. Connect the newsletter adapter to a mailing provider (`VITE_NEWSLETTER_ENDPOINT`).
+7. CMS/content adapter and final licensed assets.
 
 **Not built**
 
