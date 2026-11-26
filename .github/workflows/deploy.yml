@@ -39,7 +39,7 @@ jobs:
           # `/OREON-2.0/` for a project page, `/` for a user site or custom domain.
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # Full site URL including the base path, used by canonical/OG/sitemap.
-          VITE_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
+          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: npm run build
 
       - name: Upload artifact

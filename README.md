@@ -55,7 +55,7 @@ The workflow at `.github/workflows/deploy.yml` then builds and deploys on every 
 
 ```yaml
 VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-VITE_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
+VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
 ```
 
 - `VITE_BASE_PATH` becomes the Vite base and React Router basename.
